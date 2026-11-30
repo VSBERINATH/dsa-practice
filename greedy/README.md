@@ -62,3 +62,28 @@ This is the greedy choice: a $5 bill is more flexible (it helps with both $10 an
 See [LemonadeChange.java](LemonadeChange.java) for the code and explanation.
 
 Complexity: O(n) time, O(1) space.
+
+---
+
+## Shortest Job First (GfG, Medium)
+
+Link: https://www.geeksforgeeks.org/problems/shortest-job-first/1
+(Not on LeetCode. Closest LeetCode problem: 1834. Single-Threaded CPU.)
+
+### Question
+
+bt[] holds the burst time of each process. All arrive at time 0. Run them in Shortest Job First order and return the average waiting time, rounded down.
+
+### Example
+
+bt = [4, 3, 7, 1, 2] -> sorted [1, 2, 3, 4, 7]
+Waiting times: 0, 1, 3, 6, 10 -> total 20 -> 20 / 5 = 4.
+
+### Approach
+
+Sort, then keep a running total of time. Each job waits for the sum of all jobs before it.
+Mistake I made: `time = bt[i]` instead of `time += bt[i]`.
+
+See [ShortestJobFirst.java](ShortestJobFirst.java).
+
+Complexity: O(n log n) time, O(1) space.
