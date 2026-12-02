@@ -113,3 +113,27 @@ Sort meeting indexes by finish time, keep `lastEnd`, and pick a meeting only if 
 See [NMeetingsInOneRoom.java](NMeetingsInOneRoom.java).
 
 Complexity: O(n log n) time, O(n) space.
+
+---
+
+## 1235. Maximum Profit in Job Scheduling (Hard)
+
+Link: https://leetcode.com/problems/maximum-profit-in-job-scheduling/
+
+### Question
+
+Job i runs from startTime[i] to endTime[i] and pays profit[i]. Jobs can't overlap, but one can start exactly when another ends. Return the max total profit.
+
+### Example
+
+start = [1, 2, 3, 3], end = [3, 4, 5, 6], profit = [50, 10, 40, 70]
+Take (1-3, 50) and (3-6, 70) -> answer 120.
+
+### Approach
+
+Not pure greedy: in N Meetings every meeting is worth 1, but here jobs pay different amounts, so one long job can beat two short ones.
+Sort by end time, then DP: `dp[i] = max(skip = dp[i-1], take = profit + dp[j])`, where j = jobs that end before this one starts.
+
+See [MaxProfitJobScheduling.java](MaxProfitJobScheduling.java).
+
+Complexity: O(n^2) worst case time (O(n log n) with binary search for j), O(n) space.
