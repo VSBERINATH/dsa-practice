@@ -87,3 +87,29 @@ Mistake I made: `time = bt[i]` instead of `time += bt[i]`.
 See [ShortestJobFirst.java](ShortestJobFirst.java).
 
 Complexity: O(n log n) time, O(1) space.
+
+---
+
+## N Meetings in One Room / Activity Selection (GfG, Easy)
+
+Link: https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1
+(GfG now opens it as "Activity Selection". Closest LeetCode problem: 435. Non-overlapping Intervals.)
+
+### Question
+
+start[i] and finish[i] are the start and end times of meeting i. There is one room, so meetings can't overlap. The next meeting must start after the last one ended (start > end, not equal). Return the max number of meetings.
+
+### Example
+
+start = [1, 3, 0, 5, 8, 5], finish = [2, 4, 6, 7, 9, 9]
+Sorted by finish: (1,2) (3,4) (0,6) (5,7) (8,9) (5,9)
+Pick (1,2) -> (3,4) -> skip (0,6) -> (5,7) -> (8,9) -> skip (5,9) -> answer 4.
+
+### Approach
+
+Always pick the meeting that **ends first**. It frees the room earliest and leaves the most time for the rest.
+Sort meeting indexes by finish time, keep `lastEnd`, and pick a meeting only if `start > lastEnd`.
+
+See [NMeetingsInOneRoom.java](NMeetingsInOneRoom.java).
+
+Complexity: O(n log n) time, O(n) space.
